@@ -2,7 +2,7 @@
     import {onMount} from "svelte";
     import {getModules} from "../../../integration/rest";
     import {listen} from "../../../integration/ws";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
     import type {Module} from "../../../integration/types";
     import {UNKNOWN_KEY} from "../../../util/utils";
     import BindDisplay from "../../clickgui/setting/bind/BindDisplay.svelte";
@@ -27,19 +27,19 @@
 
 <div class="keybinds">
     <div class="header">
-        <span class="title">Binds</span>
+        <span class="title">按键绑定</span>
         <img class="icon" src="img/hud/keybinds/icon-keybinds.svg" alt="keybinds">
     </div>
     <div class="entries">
         {#each modules as m (m.name)}
             <div class="row" class:enabled={m.enabled}>
-                <span class="module-name">{$spaceSeperatedNames ? convertToSpacedString(m.name) : m.name}</span>
+                <span class="module-name">{formatName(m.name, $spaceSeperatedNames)}</span>
                 <span class="key-bind" class:muted={!m.enabled}>
                     [<BindDisplay boundKey={m.keyBind.boundKey} modifiers={m.keyBind.modifiers}/>]
                 </span>
             </div>
         {:else}
-            <div class="no-binds">No key bindings</div>
+            <div class="no-binds">暂无按键绑定</div>
         {/each}
     </div>
 </div>

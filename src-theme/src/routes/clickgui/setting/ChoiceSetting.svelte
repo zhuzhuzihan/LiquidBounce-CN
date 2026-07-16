@@ -4,7 +4,7 @@
     import ExpandArrow from "./common/ExpandArrow.svelte";
     import GenericSetting from "./common/GenericSetting.svelte";
     import {setItem} from "../../../integration/persistent_storage";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
     import Dropdown from "./common/Dropdown.svelte";
 
     export let setting: ModuleSetting;
@@ -41,7 +41,7 @@
             <Dropdown
                 bind:value={cSetting.active}
                 {options}
-                name={$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}
+                name={formatName(cSetting.name, $spaceSeperatedNames)}
                 on:change={handleChange}
             />
             <ExpandArrow bind:expanded />
@@ -51,7 +51,7 @@
             <Dropdown
                 bind:value={cSetting.active}
                 {options}
-                name={$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}
+                name={formatName(cSetting.name, $spaceSeperatedNames)}
                 on:change={handleChange}
             />
         </div>

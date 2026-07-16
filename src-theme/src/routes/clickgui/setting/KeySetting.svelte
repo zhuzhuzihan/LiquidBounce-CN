@@ -1,6 +1,6 @@
 <script lang="ts">
     import type {KeySetting, ModuleSetting} from "../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
     import {getPrintableKeyName} from "../../../integration/rest";
     import {createEventDispatcher} from "svelte";
     import {listen} from "../../../integration/ws";
@@ -87,15 +87,15 @@
             on:mouseleave={() => isHovered = false}
     >
         {#if !binding}
-            <div class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}:</div>
+            <div class="name">{formatName(cSetting.name, $spaceSeperatedNames)}:</div>
 
             {#if cSetting.value === UNKNOWN_KEY}
-                <span class="none">None</span>
+                <span class="none">无</span>
             {:else}
                 <span>{printableKeyName}</span>
             {/if}
         {:else}
-            <span>Press any key</span>
+            <span>请按任意键</span>
         {/if}
     </button>
 </div>

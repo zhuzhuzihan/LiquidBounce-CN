@@ -1,6 +1,7 @@
 <script lang="ts">
     import VirtualList from "./VirtualList.svelte";
     import type {NamedItem} from "../../../../integration/types.ts";
+    import {localizeName} from "../../../../theme/localization";
 
     export let items: NamedItem[];
 
@@ -10,14 +11,18 @@
     $: {
         let filteredItems = items;
         if (searchQuery) {
-            filteredItems = filteredItems.filter(b => b.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            const normalizedQuery = searchQuery.toLowerCase().replaceAll(" ", "");
+            filteredItems = filteredItems.filter(item =>
+                item.name.toLowerCase().replaceAll(" ", "").includes(normalizedQuery)
+                || localizeName(item.name, false).toLowerCase().includes(normalizedQuery)
+            );
         }
         renderedItems = filteredItems;
     }
 </script>
 
 <div class="list-item-list">
-    <input type="text" placeholder="Search" class="search-input" bind:value={searchQuery} spellcheck="false">
+    <input type="text" placeholder="搜索" class="search-input" bind:value={searchQuery} spellcheck="false">
     <div class="results">
         <VirtualList items={renderedItems} let:item>
             <slot item={item} />

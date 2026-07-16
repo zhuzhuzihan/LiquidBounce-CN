@@ -2,7 +2,7 @@
     import {createEventDispatcher} from "svelte";
     import type {ModuleSetting, MultiChooseSetting,} from "../../../integration/types";
     import {slide} from "svelte/transition";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
     import ExpandArrow from "./common/ExpandArrow.svelte";
     import {setItem} from "../../../integration/persistent_storage";
 
@@ -53,7 +53,7 @@
 <!-- svelte-ignore a11y-no-static-element-interactions -->
 <div class="setting">
     <div class="head" class:expanded on:contextmenu|preventDefault={toggleExpanded}>
-        <div class="title">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
+        <div class="title">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
         <div class="amount">{cSetting.value.length}/{cSetting.choices.length}</div>
         <ExpandArrow bind:expanded/>
     </div>
@@ -69,7 +69,7 @@
                             handleChange(choice)
                         }}
                 >
-                    {$spaceSeperatedNames ? convertToSpacedString(choice) : choice}
+                    {formatName(choice, $spaceSeperatedNames)}
                 </div>
             {/each}
         </div>
