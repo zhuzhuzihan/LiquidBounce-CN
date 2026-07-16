@@ -1,6 +1,6 @@
 <script lang="ts">
     import type {ListSetting, ModuleSetting} from "../../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../../theme/theme_config";
     import {createEventDispatcher} from "svelte";
 
     export let setting: ModuleSetting;
@@ -27,15 +27,15 @@
 </script>
 
 <div class="setting">
-    <div class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
-    <button class="button-add" on:click={addValueIndex}>Add value</button>
+    <div class="name">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
+    <button class="button-add" on:click={addValueIndex}>添加值</button>
     {#if cSetting.value.length > 0}
         <div class="inputs">
             {#each cSetting.value as _, index}
                 <div class="input-wrapper">
                     <input type="text" class="value" spellcheck="false" placeholder={setting.name} bind:value={cSetting.value[index]}
                            on:input={handleChange}>
-                    <button class="button-remove" title="Remove" on:click={() => removeValueIndex(index)}>
+                    <button class="button-remove" title="删除" on:click={() => removeValueIndex(index)}>
                         <img src="img/clickgui/icon-cross.svg" alt="remove">
                     </button>
                 </div>

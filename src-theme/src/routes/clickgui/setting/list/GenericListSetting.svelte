@@ -3,7 +3,7 @@
     import {slide} from "svelte/transition";
     import type {ListSetting, ModuleSetting, NamedItem} from "../../../../integration/types";
     import VirtualList from "../list/VirtualList.svelte";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../../theme/theme_config";
     import ExpandArrow from "../common/ExpandArrow.svelte";
     import {setItem} from "../../../../integration/persistent_storage";
     import ListItem from "./ListItem.svelte";
@@ -45,12 +45,12 @@
 <div class="setting">
     <!-- svelte-ignore a11y-no-static-element-interactions -->
     <div class="head" class:expanded on:contextmenu|preventDefault={() => expanded = !expanded}>
-        <div class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
+        <div class="name">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
         <ExpandArrow bind:expanded/>
     </div>
     {#if expanded}
         <div in:slide|global={{duration: 200, axis: "y"}} out:slide|global={{duration: 200, axis: "y"}}>
-            <input type="text" placeholder="Search" class="search-input" bind:value={searchQuery} spellcheck="false">
+            <input type="text" placeholder="搜索" class="search-input" bind:value={searchQuery} spellcheck="false">
             <div class="results">
                 <VirtualList items={renderedItems} let:item>
                     <ListItem value={item.value} name={item.name} icon={item.icon}

@@ -15,6 +15,7 @@
         snappingEnabled
     } from "./clickgui_store";
     import {setItem} from "../../integration/persistent_storage";
+    import {localizeName} from "../../theme/localization";
 
     export let category: string;
     export let modules: TModule[];
@@ -207,7 +208,7 @@
                 src="img/clickgui/icon-{category.toLowerCase()}.svg"
                 alt="icon"
         />
-        <span class="category">{category}</span>
+        <span class="category">{localizeName(category, false)}</span>
 
         <!-- svelte-ignore a11y_consider_explicit_label -->
         <button class="expand-toggle" on:click={toggleExpanded} bind:this={expandButtonElement}>

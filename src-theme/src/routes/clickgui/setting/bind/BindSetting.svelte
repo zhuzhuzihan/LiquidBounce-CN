@@ -3,7 +3,7 @@
     import type {BindModifier, BindSetting, ModuleSetting} from "../../../../integration/types";
     import {waitMatches} from "../../../../integration/ws";
     import type {KeyboardKeyEvent, MouseButtonEvent} from "../../../../integration/events";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../../theme/theme_config";
     import BindDisplay from "./BindDisplay.svelte";
     import SwitchBindAction from "./SwitchBindAction.svelte";
     import {isClickGuiScreen, UNKNOWN_KEY} from "../../../../util/utils";
@@ -148,7 +148,7 @@
             on:mouseenter={() => isHovered = true}
             on:mouseleave={() => isHovered = false}
     >
-        <span class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</span>
+        <span class="name">{formatName(cSetting.name, $spaceSeperatedNames)}</span>
 
         {#if cSetting.value.boundKey !== UNKNOWN_KEY}
             <div class="action">
@@ -173,7 +173,7 @@
                         literal={true}
                 />
             {:else}
-                <span>Press any key...</span>
+                <span>请按任意键...</span>
             {/if}
         </span>
     </button>

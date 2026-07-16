@@ -10,8 +10,8 @@
     import type {ClickGuiValueChangeEvent, ScaleFactorChangeEvent} from "../../integration/events";
 
     const tabs = [
-        {title: "ClickGUI", content: ClickGui},
-        {title: "Settings", content: GlobalSettings}
+        {title: "功能菜单", content: ClickGui},
+        {title: "设置", content: GlobalSettings}
     ];
 
     let activeTab = $state(0);

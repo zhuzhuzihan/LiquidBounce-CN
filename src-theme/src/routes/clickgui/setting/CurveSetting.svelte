@@ -1,6 +1,6 @@
 <script lang="ts">
     import type {CurveSetting, ModuleSetting} from "../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
     import {createEventDispatcher, onDestroy, onMount} from "svelte";
     import {
         Chart,
@@ -318,7 +318,7 @@
 <div class="setting">
     <!-- svelte-ignore a11y-no-static-element-interactions -->
     <div class="head" class:expanded on:contextmenu|preventDefault={() => expanded = !expanded}>
-        <div class="title">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
+        <div class="title">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
         <ExpandArrow bind:expanded/>
     </div>
 

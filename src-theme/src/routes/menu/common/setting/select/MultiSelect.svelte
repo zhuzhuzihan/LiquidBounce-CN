@@ -3,6 +3,7 @@
     import {quintOut} from "svelte/easing";
     import {createEventDispatcher} from "svelte";
     import GenericSelect from "./GenericSelect.svelte";
+    import {localizeName} from "../../../../../theme/localization";
 
     export let options: string[];
     export let values: string[];
@@ -33,7 +34,7 @@
         {#each options as o}
             <div on:click={() => handleOptionClick(o)} class="option" class:active={values.includes(o)}
                  transition:slide|global={{ duration: 200, easing: quintOut }}>
-                <span>{o}</span>
+                <span>{localizeName(o, false)}</span>
             </div>
         {/each}
     </svelte:fragment>
