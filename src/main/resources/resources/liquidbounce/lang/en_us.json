@@ -403,6 +403,7 @@
 
   "liquidbounce.command.marketplace.error.notLoggedIn": "You must be logged in to perform this action.",
   "liquidbounce.command.marketplace.error.itemNotFound": "Item #%s not found.",
+  "liquidbounce.command.marketplace.error.itemPending": "This item is pending approval and cannot be subscribed to yet.",
   "liquidbounce.command.marketplace.error.fileNotFound": "File not found: %s",
   "liquidbounce.command.marketplace.error.fileReadError": "Failed to read file: %s",
   "liquidbounce.command.marketplace.error.installFailed": "Failed to install item #%s: %s",
@@ -428,6 +429,7 @@
   "liquidbounce.generic.notifyDeveloper": "Check your game log and notify us.",
   "liquidbounce.tooltip.clickToCopy": "Click to copy",
   "liquidbounce.liquidchat.authenticationFailed": "Authentication failed! LiquidChat requires Minecraft premium account.",
+  "liquidbounce.liquidchat.jwtTokenRequested": "JWT token requested.",
   "liquidbounce.liquidchat.jwtTokenReceived": "Received JWT token! Relogging...",
   "liquidbounce.liquidchat.notConnected": "Not connected to the chat server! Turn on the LiquidChat module!",
   "liquidbounce.liquidchat.notLoggedIn": "Not authenticated! You can only chat with a premium Minecraft account, sorry!",
@@ -631,6 +633,7 @@
   "liquidbounce.module.noClip.messages.setbackDetected": "You have been set back by the server! Make sure you are already standing inside of a block.",
   "liquidbounce.module.noFOV.description": "Disables FOV from changing during movement.",
   "liquidbounce.module.noFall.description": "Protects you from taking fall damage.",
+  "liquidbounce.module.noFall.messages.spoofLanding": "NoFall's SpoofLanding mode only works on version 1.8 and newer!",
   "liquidbounce.module.noHurtCam.description": "Disables the camera effect when getting hurt.",
   "liquidbounce.module.noJumpDelay.description": "Removes the delay between jumps.",
   "liquidbounce.module.noInterpolation.description": "Reduces entity interpolation steps to make position updates appear more immediate.",
