@@ -107,13 +107,13 @@
 
 {#if browser}
     <div class="browser-controls">
-        <button on:click={handleBack}>&larr;</button>
-        <button on:click={handleForward}>&rarr;</button>
-        <button on:click={handleReload}>&#x21bb;</button>
+        <button on:click={handleBack} title="后退">&larr;</button>
+        <button on:click={handleForward} title="前进">&rarr;</button>
+        <button on:click={handleReload} title="刷新">&#x21bb;</button>
         <div class="address-bar">
-            <input id="url" bind:value={browser.url} on:keypress={onKeyPress} placeholder="Enter URL" />
+            <input id="url" bind:value={browser.url} on:keypress={onKeyPress} placeholder="输入网址" />
         </div>
-        <button on:click={handleGo}>Go</button>
-        <button on:click={handleForceReload}>Force Reload</button>
+        <button on:click={handleGo}>前往</button>
+        <button on:click={handleForceReload}>强制刷新</button>
     </div>
 {/if}
