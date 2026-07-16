@@ -21,6 +21,7 @@
     import MultiSelect from "../common/setting/select/MultiSelect.svelte";
     import {REST_BASE} from "../../../integration/host";
     import dateFormat from "dateformat";
+    import {localizeName} from "../../../theme/localization";
 
     let gameModes = ["Survival", "Creative", "Adventure", "Spectator"];
     let difficulties = ["Peaceful", "Easy", "Normal", "Hard"];
@@ -70,9 +71,9 @@
 <Menu>
     <OptionBar>
         <Search on:search={handleSearch}/>
-        <MultiSelect title="Game Mode" options={["Survival", "Creative", "Adventure", "Spectator"]}
+        <MultiSelect title="游戏模式" options={["Survival", "Creative", "Adventure", "Spectator"]}
                      bind:values={gameModes}/>
-        <MultiSelect title="Difficulty" options={["Peaceful", "Easy", "Normal", "Hard"]} bind:values={difficulties}/>
+        <MultiSelect title="难度" options={["Peaceful", "Easy", "Normal", "Hard"]} bind:values={difficulties}/>
     </OptionBar>
 
     <MenuList sortable={false} on:sort={handleWorldSort}>
@@ -85,22 +86,22 @@
                     on:dblclick={() => openWorld(world.name)}>
                 <svelte:fragment slot="subtitle">
                     <span class="world-name">{world.name}</span>
-                    <span>({dateFormat(new Date(world.lastPlayed), "yyyy/mm/dd h:MM:ss TT")})</span>
+                    <span>({dateFormat(new Date(world.lastPlayed), "yyyy/mm/dd HH:MM:ss")})</span>
                 </svelte:fragment>
 
                 <svelte:fragment slot="tag">
-                    <MenuListItemTag text={capitalize(world.gameMode)}/>
-                    <MenuListItemTag text={capitalize(world.difficulty)}/>
+                    <MenuListItemTag text={localizeName(capitalize(world.gameMode), false)}/>
+                    <MenuListItemTag text={localizeName(capitalize(world.difficulty), false)}/>
                     <MenuListItemTag text="Minecraft {world.version}"/>
                 </svelte:fragment>
 
                 <svelte:fragment slot="active-visible">
-                    <MenuListItemButton title="Delete" icon="trash" on:click={() => removeWorld(world.name)}/>
-                    <MenuListItemButton title="Edit" icon="pen-2" on:click={() => editWorld(world.name)}/>
+                    <MenuListItemButton title="删除" icon="trash" on:click={() => removeWorld(world.name)}/>
+                    <MenuListItemButton title="编辑" icon="pen-2" on:click={() => editWorld(world.name)}/>
                 </svelte:fragment>
 
                 <svelte:fragment slot="always-visible">
-                    <MenuListItemButton title="Open" icon="play" on:click={() => openWorld(world.name)}/>
+                    <MenuListItemButton title="进入世界" icon="play" on:click={() => openWorld(world.name)}/>
                 </svelte:fragment>
             </MenuListItem>
         {/each}
@@ -108,11 +109,11 @@
 
     <BottomButtonWrapper>
         <ButtonContainer>
-            <IconTextButton icon="icon-plus-circle.svg" title="Add" on:click={() => openScreen("create_world")}/>
+            <IconTextButton icon="icon-plus-circle.svg" title="创建新世界" on:click={() => openScreen("create_world")}/>
         </ButtonContainer>
 
         <ButtonContainer>
-            <IconTextButton icon="icon-back.svg" title="Back" on:click={() => openScreen("title")}/>
+            <IconTextButton icon="icon-back.svg" title="返回" on:click={() => openScreen("title")}/>
         </ButtonContainer>
     </BottomButtonWrapper>
 </Menu>

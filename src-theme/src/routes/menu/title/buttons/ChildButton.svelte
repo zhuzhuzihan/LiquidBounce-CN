@@ -13,7 +13,7 @@
 <!-- svelte-ignore a11y-no-static-element-interactions -->
 <!-- svelte-ignore a11y-click-events-have-key-events -->
 <div class="child-button" on:click|stopPropagation={() => dispatch("click")} class:parent-hovered={parentHovered}>
-    <ToolTip color="var(--menu-base-color)" text="Join Realms server" />
+    <ToolTip color="var(--menu-base-color)" text="进入 Minecraft Realms" />
 
     <div class="icon">
         <TitleButtonIcon {icon} />
