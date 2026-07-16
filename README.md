@@ -64,6 +64,7 @@ Mixin 可以在类加载前对其进行运行时修改。LiquidBounce 使用 Mix
 ## 参与贡献
 
 我们欢迎任何形式的贡献。如果你希望帮助改进项目，可以修改 LiquidBounce 的源代码或中文翻译并提交 Pull Request。
+提交翻译前请先阅读[简体中文汉化规范](LOCALIZATION.md)。
 
 ## 仓库统计
 
