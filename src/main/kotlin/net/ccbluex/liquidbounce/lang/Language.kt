@@ -45,7 +45,7 @@ fun translation(key: String, vararg args: Any): MutableComponent =
 
 object LanguageManager : ValueGroup("Language") {
 
-    var clientLanguage by enumChoice("ClientLanguage", ClientLanguage.AUTO)
+    var clientLanguage by enumChoice("ClientLanguage", ClientLanguage.ZH_CN)
         .onChanged { _ ->
             loadLanguage(currentLanguageChoice())
             EventManager.callEvent(ClientLanguageChangedEvent())
@@ -56,19 +56,19 @@ object LanguageManager : ValueGroup("Language") {
         get() = languageChoiceFromCode(mc.options.languageCode)
 
     enum class ClientLanguage(override val tag: String, val code: String? = null) : Tagged {
-        AUTO("Auto"),
-        EN_US("English (US)", "en_us"),
-        EN_PT("English (Pirate)", "en_pt"),
-        DE_DE("German", "de_de"),
-        JA_JP("Japanese", "ja_jp"),
-        ZH_CN("Chinese (Simplified)", "zh_cn"),
-        ZH_TW("Chinese (Traditional)", "zh_tw"),
-        RU_RU("Russian", "ru_ru"),
-        UA_UA("Ukrainian", "ua_ua"),
-        PT_BR("Portuguese (Brazil)", "pt_br"),
-        TR_TR("Turkish", "tr_tr"),
-        NL_NL("Dutch (Netherlands)", "nl_nl"),
-        NL_BE("Dutch (Belgium)", "nl_be"),
+        AUTO("自动"),
+        EN_US("英语（美国）", "en_us"),
+        EN_PT("英语（海盗语）", "en_pt"),
+        DE_DE("德语", "de_de"),
+        JA_JP("日语", "ja_jp"),
+        ZH_CN("简体中文", "zh_cn"),
+        ZH_TW("繁体中文", "zh_tw"),
+        RU_RU("俄语", "ru_ru"),
+        UA_UA("乌克兰语", "ua_ua"),
+        PT_BR("葡萄牙语（巴西）", "pt_br"),
+        TR_TR("土耳其语", "tr_tr"),
+        NL_NL("荷兰语（荷兰）", "nl_nl"),
+        NL_BE("荷兰语（比利时）", "nl_be"),
     }
 
     val languageCodes = ClientLanguage.entries
