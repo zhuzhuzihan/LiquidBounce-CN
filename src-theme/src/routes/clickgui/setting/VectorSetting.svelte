@@ -1,7 +1,7 @@
 <script lang="ts">
     import {createEventDispatcher} from "svelte";
     import type {BlockHitResult, ModuleSetting, Setting, Vec, Vec3Setting, VecAxis} from "../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
     import {getCrosshairData, getPlayerData} from "../../../integration/rest";
 
     export let setting: ModuleSetting;
@@ -33,7 +33,7 @@
 </script>
 
 <div class="setting">
-    <div class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
+    <div class="name">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
     <div class="input-group"
          style="grid-template-columns: repeat({vecAxes.length}, 1fr) {useLocateButton ? '20px' : ''}">
         {#each vecAxes as axis (axis)}
@@ -48,7 +48,7 @@
             />
         {/each}
         {#if useLocateButton}
-            <button class="locate-btn" on:click={locate} title="Locate">&#x2299;</button>
+            <button class="locate-btn" on:click={locate} title="定位">&#x2299;</button>
         {/if}
     </div>
 </div>

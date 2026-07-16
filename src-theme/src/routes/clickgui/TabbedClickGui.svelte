@@ -17,9 +17,9 @@
     import HudEditor from "./tabs/hud_editor/HudEditor.svelte";
 
     const tabs = [
-        {title: "ClickGUI", content: ClickGui},
-        {title: "HUD Editor", content: HudEditor},
-        {title: "Settings", content: GlobalSettings},
+        {title: "功能菜单", content: ClickGui},
+        {title: "HUD 编辑器", content: HudEditor},
+        {title: "设置", content: GlobalSettings},
     ];
 
     let activeTab = $state(0);

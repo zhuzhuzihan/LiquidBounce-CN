@@ -1,7 +1,7 @@
 <script lang="ts">
     import {createEventDispatcher} from "svelte";
     import type {ModuleSetting, TextSetting,} from "../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
     import {setTyping} from "../../../integration/rest";
 
     export let setting: ModuleSetting;
@@ -17,9 +17,9 @@
 </script>
 
 <div class="setting">
-    <div class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
+    <div class="name">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
     <input type="text" class="value" spellcheck="false"
-           placeholder={$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}
+           placeholder={formatName(cSetting.name, $spaceSeperatedNames)}
            bind:value={cSetting.value}
            on:input={handleChange}
            on:focusin={async () => await setTyping(true)}

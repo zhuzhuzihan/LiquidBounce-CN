@@ -5,7 +5,8 @@
     import type {ClickGuiValueChangeEvent, KeyboardKeyEvent, ModuleToggleEvent} from "../../integration/events";
     import {highlightModuleName} from "./clickgui_store";
     import {onMount} from "svelte";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../theme/theme_config";
+    import {localizeName} from "../../theme/localization";
     import {isClickGuiScreen} from "../../util/utils";
 
     export let modules: Module[];
@@ -22,7 +23,9 @@
     type SearchableModule = {
         raw: Module;
         lowerName: string;
+        lowerLocalizedName: string;
         lowerAliases: string[];
+        lowerLocalizedAliases: string[];
     };
 
     // Cache lowercase names/aliases to avoid repeated toLowerCase() per keystroke.
@@ -30,7 +33,9 @@
     $: searchableModules = modules.map(m => ({
         raw: m,
         lowerName: m.name.toLowerCase(),
+        lowerLocalizedName: localizeName(m.name, false).toLowerCase(),
         lowerAliases: m.aliases.map(a => a.toLowerCase()),
+        lowerLocalizedAliases: m.aliases.map(a => localizeName(a, false).toLowerCase()),
     }));
 
     function reset() {
@@ -51,9 +56,16 @@
 
         const pureQuery = query.toLowerCase().replaceAll(" ", "");
 
-        filteredModules = searchableModules.filter(({ raw, lowerName, lowerAliases }) => {
+        filteredModules = searchableModules.filter(({
+            lowerName,
+            lowerLocalizedName,
+            lowerAliases,
+            lowerLocalizedAliases,
+        }) => {
             return lowerName.includes(pureQuery)
-                || lowerAliases.some(a => a.includes(pureQuery));
+                || lowerLocalizedName.includes(pureQuery)
+                || lowerAliases.some(a => a.includes(pureQuery))
+                || lowerLocalizedAliases.some(a => a.includes(pureQuery));
         }).map(it => it.raw);
     }
 
@@ -171,7 +183,7 @@
     <input
             type="text"
             class="search-input"
-            placeholder="Search"
+            placeholder="搜索"
             spellcheck="false"
             bind:value={query}
             bind:this={searchInputElement}
@@ -196,17 +208,17 @@
                             bind:this={resultElements[index]}
                     >
                         <div class="module-name">
-                            {$spaceSeperatedNames ? convertToSpacedString(name) : name}
+                            {formatName(name, $spaceSeperatedNames)}
                         </div>
                         <div class="aliases">
                             {#if aliases.length > 0}
-                                (aka {aliases.map(name => $spaceSeperatedNames ? convertToSpacedString(name) : name).join(", ")})
+                                （别名：{aliases.map(name => formatName(name, $spaceSeperatedNames)).join("、")}）
                             {/if}
                         </div>
                     </div>
                 {/each}
             {:else}
-                <div class="placeholder">No modules found</div>
+                <div class="placeholder">未找到模块</div>
             {/if}
         </div>
     {/if}
@@ -274,7 +286,7 @@
         color: var(--clickgui-text-color);
 
         &::after {
-          content: "Right-click to locate";
+          content: "右键定位";
           color: var(--clickgui-search-hint-color);
           font-size: 12px;
         }

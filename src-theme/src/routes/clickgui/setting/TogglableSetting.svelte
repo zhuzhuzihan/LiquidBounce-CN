@@ -5,7 +5,7 @@
     import GenericSetting from "./common/GenericSetting.svelte";
     import Switch from "./common/Switch.svelte";
     import {setItem} from "../../../integration/persistent_storage";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../theme/theme_config";
 
     export let setting: ModuleSetting;
     export let path: string;
@@ -50,10 +50,10 @@
         <slot
                 name="control"
                 {disable}
-                label={$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}
+                label={formatName(cSetting.name, $spaceSeperatedNames)}
         >
             <Switch
-                    name={$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}
+                    name={formatName(cSetting.name, $spaceSeperatedNames)}
                     bind:value={enabledSetting.value}
                     on:change={handleChange}
             />

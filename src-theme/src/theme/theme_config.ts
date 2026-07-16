@@ -2,6 +2,7 @@ import {listenAlways} from "../integration/ws";
 import {getModuleSettings} from "../integration/rest";
 import {writable} from "svelte/store";
 import type {SpaceSeperatedNamesChangeEvent} from "../integration/events";
+import {localizeName} from "./localization";
 
 export let spaceSeperatedNames = writable(false);
 
@@ -9,8 +10,11 @@ export let spaceSeperatedNames = writable(false);
  * Handles space seperated names if enabled.
  */
 export function convertToSpacedString(name: string): string {
-    const regex = /[A-Z]?[a-z]+|[0-9]+|[A-Z]+(?![a-z])/g;
-    return (name.match(regex) as string[]).join(" ");
+    return localizeName(name);
+}
+
+export function formatName(name: string, separateUnknownWords: boolean): string {
+    return localizeName(name, separateUnknownWords);
 }
 
 async function updateSettings() {
