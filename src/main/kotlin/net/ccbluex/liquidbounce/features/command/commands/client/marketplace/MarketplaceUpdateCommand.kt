@@ -54,7 +54,7 @@ object MarketplaceUpdateCommand : Command.Factory {
                 val item = MarketplaceManager.getItem(id)
                     ?: throw CommandException(
                         translation(
-                            "command.marketplace.error.itemNotFound",
+                            "liquidbounce.command.marketplace.error.itemNotFound",
                             variable(id.toString())
                         )
                     )

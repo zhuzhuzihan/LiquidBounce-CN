@@ -56,7 +56,7 @@ sealed class UuidBasedMurderMysteryMode(name: String) : MurderMysteryMode(name) 
 
     override fun handleHasBow(entity: AbstractClientPlayer) {
         if (bowPlayers.add(entity.gameProfile.id)) {
-            chat(entity.gameProfile.name + " has a bow.")
+            chat(entity.gameProfile.name + " 持有弓。")
 
             ModuleMurderMystery.playBow = true
         }

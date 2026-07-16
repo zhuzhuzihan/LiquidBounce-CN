@@ -63,7 +63,7 @@ object MurderMysteryAssassinationMode : MurderMysteryMode("Assassination") {
                 val newAssassin = probablyAssassin.gameProfile.id
 
                 if (currentAssassin != newAssassin) {
-                    chat("Your Assassin: " + probablyAssassin.gameProfile.name)
+                    chat("追杀你的刺客：" + probablyAssassin.gameProfile.name)
                 }
 
                 currentAssassin = newAssassin
@@ -114,9 +114,9 @@ object MurderMysteryAssassinationMode : MurderMysteryMode("Assassination") {
             if (targetPlayer != null) {
                 currentAssassinationTarget = targetPlayer.profile.id
 
-                chat("Target: " + targetPlayer.profile.name)
+                chat("目标：" + targetPlayer.profile.name)
             } else {
-                chat("Failed to find target, but the name is: $target")
+                chat("未找到目标玩家；识别到的名称为：$target")
             }
         }
     }

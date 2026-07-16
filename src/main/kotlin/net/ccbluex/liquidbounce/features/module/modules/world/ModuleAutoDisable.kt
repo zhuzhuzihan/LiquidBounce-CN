@@ -85,23 +85,23 @@ object ModuleAutoDisable : ClientModule("AutoDisable", ModuleCategories.WORLD) {
     @Suppress("unused")
     private val worldChangesHandler = handler<PacketEvent> {
         if (it.packet is ClientboundPlayerPositionPacket && DisableOn.FLAG in disableOn) {
-            disableAndNotify("flag")
+            disableAndNotify("反作弊标记")
         }
     }
 
     @Suppress("unused")
     private val deathHandler = handler<DeathEvent> {
-        if (DisableOn.DEATH in disableOn) disableAndNotify("your death")
+        if (DisableOn.DEATH in disableOn) disableAndNotify("玩家死亡")
     }
 
     @Suppress("unused")
     private val worldChangeHandler = handler<WorldChangeEvent> {
-        if (DisableOn.WORLD_CHANGE in disableOn) disableAndNotify("world change")
+        if (DisableOn.WORLD_CHANGE in disableOn) disableAndNotify("世界切换")
     }
 
     @Suppress("unused")
     private val disconnectHandler = handler<DisconnectEvent> {
-        if (DisableOn.DISCONNECT in disableOn) disableAndNotify("disconnection")
+        if (DisableOn.DISCONNECT in disableOn) disableAndNotify("断开连接")
     }
 
     private fun disableAndNotify(reason: String) {
@@ -114,7 +114,7 @@ object ModuleAutoDisable : ClientModule("AutoDisable", ModuleCategories.WORLD) {
         }
 
         if (anyDisabled) {
-            notification("Notifier", "Disabled modules due to $reason", NotificationEvent.Severity.INFO)
+            notification("自动禁用", "模块已因${reason}而禁用", NotificationEvent.Severity.INFO)
         }
     }
 

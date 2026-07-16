@@ -136,7 +136,7 @@ object ModuleAntiStaff : ClientModule("AntiStaff", ModuleCategories.MISC) {
      */
     private fun alert(key: String, username: String? = null) {
         val message = message(key, username ?: "")
-        notification("Staff Detected", message, NotificationEvent.Severity.INFO)
+        notification("检测到管理员", message, NotificationEvent.Severity.INFO)
         chat(
             warning(message(key, username ?: "")),
             metadata = MessageMetadata(id = "${this.name}#${username ?: "generic"}")

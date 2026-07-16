@@ -71,7 +71,7 @@ object ModuleGUICloser : ClientModule(
         if (isInFilter(screen.title)) {
             it.cancelEvent()
         } else if (printScreenTitle) {
-            chat(regular("GUICloser: container screen title: "), highlight(screen.title.string).copyable())
+            chat(regular("自动关闭界面：容器界面标题："), highlight(screen.title.string).copyable())
         }
     }
 }

@@ -37,7 +37,7 @@ object CommandClientBrowserSubcommand {
                 .verifiedBy(ParameterBuilder.STRING_VALIDATOR).required()
                 .build()
         ).handler {
-            chat(regular("Opening browser..."))
+            chat(regular("正在打开浏览器..."))
             mc.schedule {
                 mc.gui.setScreen(InternetExplorerScreen(args[0] as String))
             }

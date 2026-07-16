@@ -123,7 +123,7 @@ object AutoFarmAutoWalk : NavigationBaseValueGroup<Vec3?>(ModuleAutoFarm, "AutoW
     override fun createNavigationContext(): Vec3? {
         val invHasSpace = hasInventorySpace()
         if (!invHasSpace && invHadSpace && toItems.enabled) {
-            notification("Inventory is Full", "AutoFarm will no longer ", NotificationEvent.Severity.ERROR)
+            notification("背包已满", "自动耕作将不再拾取物品", NotificationEvent.Severity.ERROR)
             return null
         }
         invHadSpace = invHasSpace

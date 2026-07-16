@@ -127,7 +127,7 @@ object AutoConfig {
         modules: Collection<ValueGroup> = emptyList()
     ) {
         chat(metadata = MessageMetadata(prefix = false))
-        chat("Auto Config".asPlainText(Style.EMPTY + ChatFormatting.LIGHT_PURPLE + ChatFormatting.BOLD))
+        chat("自动配置".asPlainText(Style.EMPTY + ChatFormatting.LIGHT_PURPLE + ChatFormatting.BOLD))
 
         val name = jsonObject.string("name") ?: throw IllegalArgumentException("Auto Config has no name")
         when (name) {
@@ -241,12 +241,12 @@ object AutoConfig {
 
             if (usesViaFabricPlus) {
                 if (inGame) {
-                    chat(markAsError("Please reconnect to the server to apply the correct protocol."))
+                    chat(markAsError("请重新连接服务器以应用正确的协议版本。"))
                 } else {
                     selectProtocolVersion(pVersion)
                 }
             } else {
-                chat(markAsError("Please install ViaFabricPlus to apply the correct protocol."))
+                chat(markAsError("请安装 ViaFabricPlus 以应用正确的协议版本。"))
             }
         }
     }

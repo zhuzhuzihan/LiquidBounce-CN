@@ -83,7 +83,7 @@ fun ClientCommonPacketListenerImpl.send1_11_1OpenInventory() {
     sendPacket(
         OpenInventorySilentlyPacket,
         onSuccess = { InventoryManager.isInventoryOpenServerSide = true },
-        onFailure = { chat(markAsError("Failed to open inventory using ViaFabricPlus, report to developers!")) }
+        onFailure = { chat(markAsError("无法通过 ViaFabricPlus 打开背包，请向开发者反馈！")) }
     )
 }
 

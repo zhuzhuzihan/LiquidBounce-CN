@@ -86,7 +86,7 @@ object ImmediateMode : TpAuraMode("Immediate") {
             packet.z = position.z
             packet.hasPos = true
         } else if (packet is ClientboundPlayerPositionPacket) {
-            chat(markAsError("Server setback detected - teleport failed!"))
+            chat(markAsError("检测到服务器拉回，传送失败！"))
             stuckChronometer.reset()
             desyncPlayerPosition = null
         }

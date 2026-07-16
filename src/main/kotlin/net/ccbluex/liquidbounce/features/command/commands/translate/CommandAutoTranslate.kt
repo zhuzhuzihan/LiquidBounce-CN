@@ -37,7 +37,7 @@ object CommandAutoTranslate : ValueGroup("AutoTranslate"), Command.Factory {
 
     private fun languageCommand() = CommandBuilder.begin("language")
         .handler {
-            chat(command.result("code", languageCode, languageCodes[languageCode]?.displayName ?: "Unknown"), command)
+            chat(command.result("code", languageCode, languageCodes[languageCode]?.displayName ?: "未知"), command)
         }
         .subcommand(setLanguageCommand())
         .build()

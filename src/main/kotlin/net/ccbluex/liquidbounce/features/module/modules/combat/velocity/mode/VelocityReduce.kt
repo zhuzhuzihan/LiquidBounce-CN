@@ -121,10 +121,10 @@ object VelocityReduce : VelocityMode("Reduce") {
 
     private enum class ReleaseReason(val debugSuffix: String?) {
         TARGET_REACHED(null),
-        FLAG("flag"),
-        SPECTATOR("spectator"),
-        OUT_OF_RANGE("out of range"),
-        MAX_DELAY("max delay"),
+        FLAG("反作弊标记"),
+        SPECTATOR("旁观模式"),
+        OUT_OF_RANGE("超出范围"),
+        MAX_DELAY("达到最大延迟"),
     }
 
     val backtrackBlocked: Boolean
@@ -259,9 +259,9 @@ object VelocityReduce : VelocityMode("Reduce") {
 
             if ((target == null && canLag) || (target != null && !player.isSprinting)) {
                 if (target != null) {
-                    debug.notify("Lag... (not sprinting)")
+                    debug.notify("延迟中...（未疾跑）")
                 } else {
-                    debug.notify("Lag...")
+                    debug.notify("延迟中...")
                 }
 
                 if (target == null) {
@@ -309,10 +309,10 @@ object VelocityReduce : VelocityMode("Reduce") {
             lagTicks = -1
             resetRenderState()
             if (releaseReason == ReleaseReason.TARGET_REACHED) {
-                debug.notify("Finish lag")
+                debug.notify("延迟结束")
                 remainingAttackCount = attackCount.random()
             } else {
-                debug.notify("Finish lag (${releaseReason.debugSuffix})")
+                debug.notify("延迟结束（${releaseReason.debugSuffix}）")
             }
             this.releaseReason = null
         }
