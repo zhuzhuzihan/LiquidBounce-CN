@@ -142,14 +142,14 @@ object GlobalSettingsRichPresence : ToggleableValueGroup(
             if (it is NoDiscordClientException) {
                 notification(
                     title = "Discord RPC",
-                    message = "Please make sure you have Discord running.",
+                    message = "请确认 Discord 正在运行。",
                     severity = NotificationEvent.Severity.ERROR
                 )
                 logger.warn("No Discord client for RichPresence.")
             } else {
                 notification(
                     title = "Discord RPC",
-                    message = "Failed to initialize Discord RPC.",
+                    message = "初始化 Discord RPC 失败。",
                     severity = NotificationEvent.Severity.ERROR
                 )
                 logger.error("Failed to connect to Discord RPC.", it)

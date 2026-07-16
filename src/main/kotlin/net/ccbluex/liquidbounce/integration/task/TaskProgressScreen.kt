@@ -124,7 +124,7 @@ class TaskProgressScreen(
 
         // Prepare text to display
         val textLines = mutableListOf<Component>()
-        textLines.add("Total: ${percentFormat.format(progress * 100)}%$speed".asPlainText())
+        textLines.add("总进度：${percentFormat.format(progress * 100)}%$speed".asPlainText())
         textLines.add(PlainText.EMPTY)
 
         activeTasks.take(3).forEach { task ->
@@ -138,7 +138,7 @@ class TaskProgressScreen(
         }
 
         if (activeTasks.size > 3) {
-            textLines.add("... and ${activeTasks.size - 3} more tasks".asPlainText(ChatFormatting.GRAY))
+            textLines.add("……另有 ${activeTasks.size - 3} 个任务".asPlainText(ChatFormatting.GRAY))
         }
         return textLines
     }

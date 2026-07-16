@@ -152,7 +152,7 @@ object ModulePacketLogger : ClientModule("PacketLogger", ModuleCategories.MISC) 
                 text.append(regular(")"))
 
                 if (clazz.isRecord) {
-                    text.append(" (Record)".asPlainText(ChatFormatting.DARK_GRAY))
+                    text.append("（记录类）".asPlainText(ChatFormatting.DARK_GRAY))
                 }
 
                 if (canceled) {

@@ -43,7 +43,7 @@ sealed class MurderMysteryMode(name: String) : Mode(name) {
 
     enum class PlayerType(val prefix: Component?) {
         NEUTRAL(null),
-        DETECTIVE_LIKE("[BOW] ".asPlainText(ChatFormatting.AQUA)),
-        MURDERER("[MURD] ".asPlainText(ChatFormatting.RED)),
+        DETECTIVE_LIKE("[持弓] ".asPlainText(ChatFormatting.AQUA)),
+        MURDERER("[杀手] ".asPlainText(ChatFormatting.RED)),
     }
 }

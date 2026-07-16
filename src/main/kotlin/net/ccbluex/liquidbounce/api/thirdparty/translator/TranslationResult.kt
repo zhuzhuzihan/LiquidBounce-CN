@@ -52,6 +52,6 @@ sealed class TranslationResult(
     data class Failure(
         val ex: Exception,
     ) : TranslationResult(false) {
-        override fun toResultText() = markAsError("Failed to translate (${ex.javaClass.simpleName}): ${ex.message}")
+        override fun toResultText() = markAsError("翻译失败（${ex.javaClass.simpleName}）：${ex.message}")
     }
 }

@@ -49,54 +49,54 @@ object CommandClientAccountSubcommand {
     private fun infoSubcommand() = CommandBuilder.begin("info")
         .suspendHandler {
             if (ClientAccountManager.clientAccount == EMPTY_ACCOUNT) {
-                chat(regular("You are not logged in."))
+                chat(regular("你尚未登录。"))
                 return@suspendHandler
             }
 
-            chat(regular("Getting user information..."))
+            chat(regular("正在获取用户信息..."))
             try {
                 val account = ClientAccountManager.clientAccount
                 account.updateInfo()
                 account.userInformation?.let { info ->
-                    info.nickname?.let { nickname -> chat(regular("Nickname: "), variable(nickname)) }
-                    chat(regular("Email: "), variable(info.email))
-                    chat(regular("User ID: "), variable(info.userId))
-                    chat(regular("Groups: "), info.groups.map(::variable).joinToText(", ".asText()))
-                    chat(regular("Premium: "), variable(if (info.premium) "Yes" else "No"))
+                    info.nickname?.let { nickname -> chat(regular("昵称："), variable(nickname)) }
+                    chat(regular("邮箱："), variable(info.email))
+                    chat(regular("用户 ID："), variable(info.userId))
+                    chat(regular("用户组："), info.groups.map(::variable).joinToText(", ".asText()))
+                    chat(regular("高级账号："), variable(if (info.premium) "是" else "否"))
                 }
             } catch (e: HttpException) {
-                chat(markAsError("Failed to get user information: ${e.content}"))
+                chat(markAsError("获取用户信息失败：${e.content}"))
             }
         }.build()
 
     private fun logoutSubcommand() = CommandBuilder.begin("logout")
         .suspendHandler {
             if (ClientAccountManager.clientAccount == EMPTY_ACCOUNT) {
-                chat(regular("You are not logged in."))
+                chat(regular("你尚未登录。"))
                 return@suspendHandler
             }
 
-            chat(regular("Logging out..."))
+            chat(regular("正在退出登录..."))
             withContext(Dispatchers.IO) {
                 ClientAccountManager.clientAccount = EMPTY_ACCOUNT
                 ConfigSystem.store(ClientAccountManager)
                 EventManager.callEvent(UserLoggedOutEvent)
-                chat(regular("Successfully logged out."))
+                chat(regular("已成功退出登录。"))
             }
         }.build()
 
     private fun loginSubcommand() = CommandBuilder.begin("login")
         .suspendHandler {
             if (ClientAccountManager.clientAccount != EMPTY_ACCOUNT) {
-                chat(regular("You are already logged in."))
+                chat(regular("你已经登录。"))
                 return@suspendHandler
             }
 
-            chat(regular("Starting OAuth authorization process..."))
+            chat(regular("正在启动 OAuth 授权流程..."))
             val account = startAuth(::browseUrl)
             ClientAccountManager.clientAccount = account
             ConfigSystem.store(ClientAccountManager)
             EventManager.callEvent(UserLoggedInEvent)
-            chat(regular("Successfully authorized client."))
+            chat(regular("客户端授权成功。"))
         }.build()
 }

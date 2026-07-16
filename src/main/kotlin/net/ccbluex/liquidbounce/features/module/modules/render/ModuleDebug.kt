@@ -120,7 +120,7 @@ object ModuleDebug : ClientModule("Debug", ModuleCategories.RENDER) {
                 var posX = 300
                 var posY = 500
 
-                fontRenderer.draw("Graph".asPlainText()) {
+                fontRenderer.draw("图表".asPlainText()) {
                     x = posX.toFloat()
                     y = posY.toFloat()
                     shadow = true
@@ -225,7 +225,7 @@ object ModuleDebug : ClientModule("Debug", ModuleCategories.RENDER) {
                 textList += textOf(
                     "$parameterName: ".asPlainText(ChatFormatting.WHITE),
                     parameterCapture.value.toString().asPlainText(ChatFormatting.GREEN),
-                    " [${duration}s ago]".asPlainText(ChatFormatting.GRAY),
+                    " [${duration} 秒前]".asPlainText(ChatFormatting.GRAY),
                 )
             }
         }
@@ -234,7 +234,7 @@ object ModuleDebug : ClientModule("Debug", ModuleCategories.RENDER) {
             val vanillaScale = fontRenderer.scaleToVanillaFont
 
             // Draw
-            fontRenderer.draw("Debugging".asPlainText()) {
+            fontRenderer.draw("调试信息".asPlainText()) {
                 x = 120f
                 y = 22f
                 shadow = true

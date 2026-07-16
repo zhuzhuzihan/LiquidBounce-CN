@@ -153,7 +153,7 @@ object CommandScript : Command.Factory {
         }.onSuccess {
             chat(regular(command.result("loaded", variable(name))))
         }.onFailure {
-            chat(regular(command.result("failedToLoad", variable(it.message ?: "unknown"))))
+            chat(regular(command.result("failedToLoad", variable(it.message ?: "未知错误"))))
         }
     }
 
@@ -170,7 +170,7 @@ object CommandScript : Command.Factory {
             }.onSuccess {
                 chat(regular(command.result("unloaded", variable(name))))
             }.onFailure {
-                chat(regular(command.result("failedToUnload", variable(it.message ?: "unknown"))))
+                chat(regular(command.result("failedToUnload", variable(it.message ?: "未知错误"))))
             }
         }
     }
@@ -196,7 +196,7 @@ object CommandScript : Command.Factory {
         }.onSuccess {
             chat(regular(command.result("unloaded", variable(name))))
         }.onFailure {
-            chat(regular(command.result("failedToUnload", variable(it.message ?: "unknown"))))
+            chat(regular(command.result("failedToUnload", variable(it.message ?: "未知错误"))))
         }
     }.build()
 
@@ -226,7 +226,7 @@ object CommandScript : Command.Factory {
         }.onSuccess {
             chat(regular(command.result("loaded", variable(name))))
         }.onFailure {
-            chat(regular(command.result("failedToLoad", variable(it.message ?: "unknown"))))
+            chat(regular(command.result("failedToLoad", variable(it.message ?: "未知错误"))))
         }
 
     }.build()
@@ -237,7 +237,7 @@ object CommandScript : Command.Factory {
         }.onSuccess {
             chat(regular(command.result("reloaded")))
         }.onFailure {
-            chat(regular(command.result("reloadFailed", variable(it.message ?: "unknown"))))
+            chat(regular(command.result("reloadFailed", variable(it.message ?: "未知错误"))))
         }
     }.build()
 

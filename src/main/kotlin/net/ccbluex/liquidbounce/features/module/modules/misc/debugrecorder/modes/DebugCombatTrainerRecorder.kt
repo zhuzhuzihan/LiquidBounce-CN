@@ -74,7 +74,7 @@ object DebugCombatTrainerRecorder : ModuleDebugRecorder.DebugRecorderMode<Combat
             tickUntil { target == null }
             isFirstRun = false
 
-            chat("✧ Starting training...")
+            chat("✧ 正在开始训练...")
         } else {
             tickUntil {
                 val target = target ?: return@tickUntil true
@@ -106,7 +106,7 @@ object DebugCombatTrainerRecorder : ModuleDebugRecorder.DebugRecorderMode<Combat
                 false
             }
 
-            chat("✧ Recorded ${packets.size} samples")
+            chat("✧ 已记录 ${packets.size} 个样本")
         }
     }
 

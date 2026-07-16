@@ -119,7 +119,7 @@ object ModuleSkinChanger : ClientModule("SkinChanger", ModuleCategories.RENDER) 
                     action(it)
                 } catch (e: Exception) {
                     if (this@ModuleSkinChanger.running) {
-                        chat("Unable to load custom skin because: ${e.message} (${e.javaClass.simpleName})")
+                        chat("无法加载自定义皮肤：${e.message}（${e.javaClass.simpleName}）")
                     }
                     logger.error("Unable to load custom skin", e)
                 }

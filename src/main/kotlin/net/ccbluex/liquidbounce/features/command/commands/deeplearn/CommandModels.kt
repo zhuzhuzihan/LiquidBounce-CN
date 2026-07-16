@@ -150,7 +150,7 @@ object CommandModels : Command.Factory {
             .begin("browse")
             .handler {
                 Util.getPlatform().openFile(modelsFolder)
-                chat(regular("Location: "), clickablePath(modelsFolder))
+                chat(regular("位置："), clickablePath(modelsFolder))
             }
             .build()
     }
