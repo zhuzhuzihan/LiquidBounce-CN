@@ -42,7 +42,7 @@ object MurderMysteryInfectionMode : UuidBasedMurderMysteryMode("Infection") {
 
     override fun handleHasSword(entity: AbstractClientPlayer) {
         if (murdererPlayers.add(entity.gameProfile.id) && murdererPlayers.size == 1) {
-            chat(entity.gameProfile.name + " is the first infected.")
+            chat(entity.gameProfile.name + " 是首位感染者。")
 
             ModuleMurderMystery.playHurt = true
         }

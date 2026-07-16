@@ -60,7 +60,7 @@ fun <V> FileValue.toTextureProperty(
                     texture = nativeImage.asTexture("(${owner.name}) File texture: ${file.name}")
                 }
             } catch (e: Exception) {
-                val message = "Failed to load texture from '${file.name}' for ${owner.name}"
+                val message = "无法为 ${owner.name} 从 '${file.name}' 加载纹理"
                 if (owner.running && printErrorToChat) {
                     chat("$message (${e.javaClass.simpleName})".asPlainText(ChatFormatting.RED))
                 }

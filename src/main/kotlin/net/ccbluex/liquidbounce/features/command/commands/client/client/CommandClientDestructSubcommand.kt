@@ -45,33 +45,33 @@ object CommandClientDestructSubcommand {
             val confirm = args.getOrNull(0) as Boolean? == true
             if (!confirm) {
                 chat(
-                    regular("Do you really want to destruct the client? " +
-                    "If so, type the command again with 'yes' at the end.")
+                    regular("确定要执行客户端自毁吗？" +
+                    "如果确定，请在命令末尾加上 'yes' 后重新执行。")
                 )
-                chat(markAsError("If you also want to wipe the client, add an additional 'yes' at the end."))
-                chat(regular("For full destruct: .client destruct yes yes"))
-                chat(regular("For temporary destruct: .client destruct yes"))
+                chat(markAsError("如果还要清除客户端文件，请在末尾再加一个 'yes'。"))
+                chat(regular("彻底自毁：.client destruct yes yes"))
+                chat(regular("临时自毁：.client destruct yes"))
                 return@handler
             }
 
             val wipe = args.getOrNull(1) as Boolean? == true
 
-            chat(regular("LiquidBounce is being destructed from your client..."))
+            chat(regular("LiquidBounce 正在执行自毁……"))
             if (!wipe) {
                 chat(
-                    regular("WARNING: You have not wiped the client (missing wipe parameter) - therefore " +
-                    "some files may still be present!")
+                    regular("警告：你没有清除客户端文件（缺少 wipe 参数），" +
+                    "因此部分文件可能仍然存在！")
                 )
             }
 
             destructClient()
             chat(
-                regular("LiquidBounce has been destructed from your client. " +
-                "You can clear your chat using F3+D. If wipe was enabled, the chat will be cleared automatically.")
+                regular("LiquidBounce 已从客户端移除。" +
+                "你可以按 F3+D 清空聊天；如果启用了文件清除，聊天记录会自动清空。")
             )
 
             if (wipe) {
-                chat(regular("Wiping client..."))
+                chat(regular("正在清除客户端文件..."))
                 // Runs on a separate thread to prevent blocking the main thread and
                 // repeating the process when required
                 wipeClient()

@@ -112,10 +112,10 @@ object TrajectoryDetailedInfoRenderer : ToggleableValueGroup(ModuleTrajectories,
                 val texts = buildList {
                     add(durationUnit.format(result.positions.size).asPlainText())
                     if (distance && result.positions.isNotEmpty()) {
-                        add("Dist: ${player.position().distanceTo(result.positions.last()).toFixed(1)}m".asPlainText())
+                        add("距离：${player.position().distanceTo(result.positions.last()).toFixed(1)} 米".asPlainText())
                     }
                     if (ownerName && renderer.owner !== player) {
-                        add(textOf("Owner: ".asPlainText(), renderer.owner.displayName))
+                        add(textOf("所有者：".asPlainText(), renderer.owner.displayName))
                     }
                 }
 

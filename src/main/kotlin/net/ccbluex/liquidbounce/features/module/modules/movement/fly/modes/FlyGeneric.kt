@@ -203,7 +203,7 @@ internal object FlyExplosion : Mode("Explosion") {
     private var strafeSince = 0.0f
 
     override fun enable() {
-        chat("You need to be damaged by an explosion to fly.")
+        chat("你需要先受到爆炸伤害才能飞行。")
         super.enable()
     }
 

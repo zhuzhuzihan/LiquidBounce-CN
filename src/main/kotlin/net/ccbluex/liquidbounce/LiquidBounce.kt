@@ -491,7 +491,7 @@ object LiquidBounce : EventListener {
 
         if (!taskManager.isCompleted && event.screen !is TaskProgressScreen) {
             event.cancelEvent()
-            mc.setScreen(TaskProgressScreen("Loading Required Libraries", taskManager))
+            mc.setScreen(TaskProgressScreen("正在加载所需库", taskManager))
         }
     }
 

@@ -103,7 +103,7 @@ object CommandFriend : Command.Factory {
                             .italic(true)
 
                         val removeCommand = ".friend remove ${friend.name}"
-                        val removeText = regular("Remove ${friend.name}")
+                        val removeText = regular("删除 ${friend.name}")
 
                         val removeButton = regular("[X]")
                             .withStyle(ChatFormatting.RED)

@@ -112,15 +112,15 @@ object ModuleFakeLag : ClientModule("FakeLag", ModuleCategories.COMBAT) {
             // AutoDoge might save the situation...
             if (evadingPacket == null) {
                 notification(
-                    "FakeLag", "Unable to evade arrow. Blinking.",
+                    "伪延迟", "无法避开箭矢，改为执行 Blink。",
                     NotificationEvent.Severity.INFO
                 )
                 BlinkManager.flush(TransferOrigin.OUTGOING)
             } else if (evadingPacket.ticksToImpact != null) {
-                notification("FakeLag", "Trying to evade arrow...", NotificationEvent.Severity.INFO)
+                notification("伪延迟", "正在尝试避开箭矢……", NotificationEvent.Severity.INFO)
                 BlinkManager.flush(evadingPacket.idx + 1)
             } else {
-                notification("FakeLag", "Arrow evaded.", NotificationEvent.Severity.INFO)
+                notification("伪延迟", "已避开箭矢。", NotificationEvent.Severity.INFO)
                 BlinkManager.flush(evadingPacket.idx + 1)
             }
         }

@@ -147,8 +147,8 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
                     val (bedPos, _) = center.searchBlocksInCuboid(16.0F) { _, state -> state.isBed }
                         .minByOrNull { it.first.distToCenterSqr(center) } ?: run {
                         notification(
-                            title = "SelfBed-$name",
-                            message = "Cannot find any bed around you! Please get close to your bed.",
+                            title = "己方床-$name",
+                            message = "附近找不到床！请靠近你的床。",
                             NotificationEvent.Severity.ERROR,
                         )
                         return@handler
@@ -157,8 +157,8 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
                     trackedPos.set(bedPos)
                     val (x, y, z) = bedPos
                     notification(
-                        title = "SelfBed-$name",
-                        message = "Tracked bed position ($x, $y, $z).",
+                        title = "己方床-$name",
+                        message = "已追踪床的位置（$x, $y, $z）。",
                         NotificationEvent.Severity.SUCCESS,
                     )
                 }
@@ -166,8 +166,8 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
                 untrackKey if trackedPos != BlockPos.ZERO -> {
                     val (x, y, z) = trackedPos
                     notification(
-                        title = "SelfBed-$name",
-                        message = "Bed position ($x, $y, $z) has been untracked.",
+                        title = "己方床-$name",
+                        message = "已取消追踪床的位置（$x, $y, $z）。",
                         NotificationEvent.Severity.INFO,
                     )
                     trackedPos.set(BlockPos.ZERO)
@@ -179,8 +179,8 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
         private val worldHandler = handler<WorldChangeEvent> {
             val (x, y, z) = trackedPos
             notification(
-                title = "SelfBed-$name",
-                message = "Bed position ($x, $y, $z) has been untracked due to world change.",
+                title = "己方床-$name",
+                message = "因世界切换，已取消追踪床的位置（$x, $y, $z）。",
                 NotificationEvent.Severity.INFO,
             )
             trackedPos.set(BlockPos.ZERO)

@@ -67,7 +67,7 @@ internal object FlyVerusB3896Damage : Mode("VerusB3896Damage") {
         if (!gotDamage) {
             waitTicks(20)
             if (!gotDamage) {
-                chat("Failed to self-damage")
+                chat("自伤失败")
                 shouldStop = true
             }
         }

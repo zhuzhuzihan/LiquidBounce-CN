@@ -20,7 +20,7 @@
 package net.ccbluex.liquidbounce.utils.client.error.errors
 
 class JcefIsntCompatible : ClientError(
-    message = "JCEF Isn't compatible",
+    message = "JCEF 不兼容",
     needToReport = false
 ) {
     fun readResolve(): Any = JcefIsntCompatible()
