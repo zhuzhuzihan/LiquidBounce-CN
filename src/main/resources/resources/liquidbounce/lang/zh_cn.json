@@ -778,20 +778,9 @@
   "liquidbounce.module.protectionZones.description": "允许您查看受保护方块保护的区域，并建议最佳放置位置。",
   "liquidbounce.module.macros.description": "允许你通过自定义按键快速执行聊天消息或物品操作。",
   "liquidbounce.module.newChunks.description": "高亮显示可能是新生成的区块。",
-  "liquidbounce.command.client.subcommand.reset.result.successfullyReset": "成功重置所有客户端设置。",
-  "liquidbounce.generic.locked": "此模块已锁定，无法开启。因为很可能不绕过。",
-  "liquidbounce.module.antiStaff.messages.vanishClear": "没有发现消失的玩家。",
-  "liquidbounce.module.autoArmor.value.delay.description": "穿戴延迟。",
-  "liquidbounce.module.autoArmor.value.hotbar.description": "是否从快捷栏中选取装备。",
-  "liquidbounce.module.autoArmor.value.inv_open.description": "是否需要打开背包。",
-  "liquidbounce.module.autoArmor.value.no_move.description": "是否模拟拖动物品。",
-  "liquidbounce.module.autoArmor.value.simulate_inventory.description": "是否在服务端层面模拟打开背包。",
-  "liquidbounce.module.antiCheatDetect.messages.actionNumbers": "动作编号: %s",
-  "liquidbounce.module.antiCheatDetect.messages.differences": "差异: %s",
   "liquidbounce.module.noFall.messages.spoofLanding": "NoFall 的 SpoofLanding 模式仅适用于 1.8 及以上版本！",
-  "liquidbounce.module.antiCheatDetect.messages.description": "Anti Cheat Detect 将尝试在你下次加入任何服务器/游戏时，通过监测 ping 参数来检测服务器的反作弊系统。请注意，结果可能不准确，特别是当服务器上有多个反作弊系统时。",
-  "liquidbounce.command.vclip.result.invalidDistance": "距离无效。请输入有效的数字。",
-  "liquidbounce.command.teleport.result.invalidCoordinates": "坐标无效。请输入有效的数字。",
   "liquidbounce.command.marketplace.error.itemPending": "该市场项目正在等待审核，暂时无法订阅。",
-  "liquidbounce.liquidchat.jwtTokenRequested": "已请求 JWT 令牌。"
+  "liquidbounce.liquidchat.jwtTokenRequested": "已请求 JWT 令牌。",
+  "liquidbounce.module.scaffold.messages.hypixelTower.wrongProtocolVersion": "请将协议版本切换为 1.8.x，以使此塔模式正常工作。",
+  "liquidbounce.module.scaffold.messages.hypixelTower.stationaryWarning": "此塔模式只能在原地不动时使用。"
 }

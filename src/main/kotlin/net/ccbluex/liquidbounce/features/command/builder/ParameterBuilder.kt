@@ -56,57 +56,57 @@ class ParameterBuilder<T: Any> private constructor(val name: String) {
         val POSITIVE_INTEGER_VALIDATOR: Parameter.Verificator<Int> = Parameter.Verificator { sourceText ->
             val integer = sourceText.toIntOrNull()
             when {
-                integer == null -> Result.Error("'$sourceText' is not a valid integer")
+                integer == null -> Result.Error("'$sourceText' 不是有效的整数")
                 integer > 0 -> Result.Ok(integer)
-                else -> Result.Error("The integer must be positive")
+                else -> Result.Error("整数必须为正数")
             }
         }
         @JvmField
         val NON_NEGATIVE_INTEGER_VALIDATOR: Parameter.Verificator<Int> = Parameter.Verificator { sourceText ->
             val integer = sourceText.toIntOrNull()
             when {
-                integer == null -> Result.Error("'$sourceText' is not a valid integer")
+                integer == null -> Result.Error("'$sourceText' 不是有效的整数")
                 integer >= 0 -> Result.Ok(integer)
-                else -> Result.Error("The integer must not be negative")
+                else -> Result.Error("整数不能为负数")
             }
         }
         @JvmStatic
         fun intRange(min: Int, max: Int): Parameter.Verificator<Int> = Parameter.Verificator { sourceText ->
             when (val integer = sourceText.toIntOrNull()) {
-                null -> Result.Error("'$sourceText' is not a valid integer")
+                null -> Result.Error("'$sourceText' 不是有效的整数")
                 in min..max -> Result.Ok(integer)
-                else -> Result.Error("The integer must be between $min and $max")
+                else -> Result.Error("整数必须在 $min 到 $max 之间")
             }
         }
         @JvmField
         val POSITIVE_FLOAT_VALIDATOR: Parameter.Verificator<Float> = Parameter.Verificator { sourceText ->
             val float = sourceText.toFloatOrNull()
             when {
-                float == null -> Result.Error("'$sourceText' is not a valid float")
+                float == null -> Result.Error("'$sourceText' 不是有效的数字")
                 float > 0 -> Result.Ok(float)
-                else -> Result.Error("The float must be positive")
+                else -> Result.Error("数值必须为正数")
             }
         }
         @JvmStatic
         fun floatRange(min: Float, max: Float): Parameter.Verificator<Float> = Parameter.Verificator { sourceText ->
             when (val float = sourceText.toFloatOrNull()) {
-                null -> Result.Error("'$sourceText' is not a valid float")
+                null -> Result.Error("'$sourceText' 不是有效的数字")
                 in min..max -> Result.Ok(float)
-                else -> Result.Error("The float must be between $min and $max")
+                else -> Result.Error("数值必须在 $min 到 $max 之间")
             }
         }
         @JvmField
         val FLOAT_VALIDATOR: Parameter.Verificator<Float> = Parameter.Verificator { sourceText ->
             Result.ofNullable(
                 sourceText.toFloatOrNull()
-            ) { "'$sourceText' is not a valid float" }
+            ) { "'$sourceText' 不是有效的数字" }
         }
         @JvmField
         val BOOLEAN_VALIDATOR: Parameter.Verificator<Boolean> = Parameter.Verificator { sourceText ->
             when (sourceText.lowercase()) {
                 "yes", "on", "true" -> Result.Ok(true)
                 "no", "off", "false" -> Result.Ok(false)
-                else -> Result.Error("'$sourceText' is not a valid boolean")
+                else -> Result.Error("'$sourceText' 不是有效的布尔值")
             }
         }
 

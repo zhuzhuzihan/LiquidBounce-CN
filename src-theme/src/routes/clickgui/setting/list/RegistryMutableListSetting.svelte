@@ -133,7 +133,7 @@
                 {/key}
             </div>
 
-            <SettingButton value={showChooser ? "Cancel" : "Add item"} on:click={() => showChooser = !showChooser}/>
+            <SettingButton value={showChooser ? "取消" : "添加项目"} on:click={() => showChooser = !showChooser}/>
 
             {#if showChooser}
                 <div class="list-item-list-wrapper">
@@ -178,4 +178,3 @@
     margin-top: 10px;
   }
 </style>
-
