@@ -52,8 +52,8 @@
     <div class="divider"></div>
 
     <div class="message">
-        <div>Thank you for <span>{anniversary} Years</span></div>
-        <div>of LiquidBounce!</div>
+        <div>感谢陪伴 LiquidBounce</div>
+        <div><span>{anniversary} 周年</span>！</div>
     </div>
 </div>
 

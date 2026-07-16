@@ -13,7 +13,7 @@
     {
       "type": "TEXT",
       "name": "Text",
-      "value": "Text"
+      "value": "文本"
     },
     {
       "type": "COLOR",
