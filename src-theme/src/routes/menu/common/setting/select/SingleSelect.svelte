@@ -3,10 +3,23 @@
     import {quintOut} from "svelte/easing";
     import {createEventDispatcher} from "svelte";
     import GenericSelect from "./GenericSelect.svelte";
+    import {localizeName} from "../../../../../theme/localization";
 
     export let options: string[];
     export let value: string;
     export let title: string;
+
+    function localizeOption(option: string): string {
+        if (title === "服务器资源包") {
+            return {
+                Prompt: "询问",
+                Enabled: "启用",
+                Disabled: "禁用",
+            }[option] ?? option;
+        }
+
+        return localizeName(option, false);
+    }
 
     const dispatch = createEventDispatcher<{
         change: { value: string }
@@ -21,12 +34,12 @@
 <!-- svelte-ignore a11y-click-events-have-key-events -->
 <!-- svelte-ignore a11y-no-static-element-interactions -->
 <GenericSelect closeOnInternalClick={true}>
-    <span slot="title"><span class="title">{title}</span> {value}</span>
+    <span slot="title"><span class="title">{title}</span> {localizeOption(value)}</span>
 
     <svelte:fragment slot="options">
         {#each options as o}
             <div on:click={() => handleOptionClick(o)} class="option" class:active={o === value}
-                 transition:slide|global={{ duration: 200, easing: quintOut }}>{o}</div>
+                 transition:slide|global={{ duration: 200, easing: quintOut }}>{localizeOption(o)}</div>
         {/each}
     </svelte:fragment>
 </GenericSelect>

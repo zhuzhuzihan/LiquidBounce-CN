@@ -55,7 +55,7 @@ object CommandClientThemeSubcommand {
 
     private fun browseSubcommand() = CommandBuilder.begin("browse").handler {
         Util.getPlatform().openFile(ThemeManager.themesFolder)
-        chat(regular("Location: "), clickablePath(ThemeManager.themesFolder))
+        chat(regular("位置："), clickablePath(ThemeManager.themesFolder))
     }.build()
 
     private fun setSubcommand() = CommandBuilder.begin("set")
@@ -75,30 +75,30 @@ object CommandClientThemeSubcommand {
                 // Disallow non-http(s) URLs
                 if (!url.protocol.equals("http", true) &&
                     !url.protocol.equals("https", true)) {
-                    throw CommandException(("Invalid URL protocol \"${url.protocol}\", " +
-                        "only http(s) is allowed.").asText())
+                    throw CommandException(("无效的 URL 协议 \"${url.protocol}\"，" +
+                        "仅允许使用 HTTP(S)。").asText())
                 }
 
                 // Disallow non-localhost URLs
                 if (!url.host.equals("localhost", true) &&
                     !url.host.equals("127.0.0.1", true)) {
-                    throw CommandException("For security reasons, only localhost URLs are allowed.".asText())
+                    throw CommandException("出于安全考虑，仅允许使用 localhost URL。".asText())
                 }
 
                 // Loads the theme from the URL (will throw an exception if the theme is invalid)
                 Theme.load(url.toString())
             } catch (_: IllegalArgumentException) {
                 ThemeManager.themes.find { it.metadata.id.equals(idOrUrl, true) }
-                    ?: throw CommandException("No theme found with name \"$idOrUrl\"!".asText())
+                    ?: throw CommandException("找不到名为 \"$idOrUrl\" 的主题！".asText())
             }
 
             runCatching {
                 ThemeManager.theme = theme
                 ConfigSystem.store(ThemeManager)
             }.onFailure {
-                chat(markAsError("Failed to switch theme: ${it.message}"))
+                chat(markAsError("切换主题失败：${it.message}"))
             }.onSuccess {
-                chat(regular("Switched theme to "), variable(theme.metadata.name).copyable(), regular("."))
+                chat(regular("已将主题切换为 "), variable(theme.metadata.name).copyable(), regular("。"))
             }
         }.build()
 
@@ -106,7 +106,7 @@ object CommandClientThemeSubcommand {
         .pagedQuery(
             pageSize = 8,
             header = {
-                "Available themes".asText().withColor(ChatFormatting.RED).bold(true)
+                "可用主题".asText().withColor(ChatFormatting.RED).bold(true)
             },
             items = {
                 ThemeManager.themes
@@ -120,9 +120,9 @@ object CommandClientThemeSubcommand {
                     .append(regular(" "))
                     .append(variable(theme.metadata.version))
                     .append(regular(")"))
-                    .append(regular(" by "))
+                    .append(regular("，作者："))
                     .append(variable(theme.metadata.authors.joinToString(separator = ", ")).copyable())
-                    .append(regular(" from "))
+                    .append(regular("，来源："))
                     .append(variable(theme.origin.tag))
                 ).onClick(
                     ClickEvent.SuggestCommand(
@@ -130,7 +130,7 @@ object CommandClientThemeSubcommand {
                     )
                 ).onHover(
                     HoverEvent.ShowText(
-                        variable("Click to set theme \"${theme.metadata.name}\".")
+                        variable("点击设置主题 \"${theme.metadata.name}\"。")
                     )
                 )
             }
@@ -141,14 +141,14 @@ object CommandClientThemeSubcommand {
             val prevCount = ThemeManager.themes.size
 
             ThemeManager.load()
-            chat(regular("Reloaded themes. "))
+            chat(regular("已重新加载主题。"))
             val diff = ThemeManager.themes.size - prevCount
             if (diff > 0) {
-                chat(regular("Added "), variable(diff.toString()), regular(" new theme(s)."))
+                chat(regular("新增 "), variable(diff.toString()), regular(" 个主题。"))
             } else if (diff < 0) {
-                chat(regular("Removed "), variable((-diff).toString()), regular(" theme(s)."))
+                chat(regular("移除 "), variable((-diff).toString()), regular(" 个主题。"))
             } else {
-                chat(regular("No new themes added."))
+                chat(regular("没有新增主题。"))
             }
         }.build()
 

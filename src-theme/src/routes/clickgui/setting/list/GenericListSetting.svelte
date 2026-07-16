@@ -2,7 +2,7 @@
     import {createEventDispatcher} from "svelte";
     import {slide} from "svelte/transition";
     import type {ListSetting, ModuleSetting, NamedItem} from "../../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../../theme/theme_config";
     import ExpandArrow from "../common/ExpandArrow.svelte";
     import {setItem} from "../../../../integration/persistent_storage";
     import ListItem from "./ListItem.svelte";
@@ -35,7 +35,7 @@
 <div class="setting">
     <!-- svelte-ignore a11y-no-static-element-interactions -->
     <div class="head" class:expanded on:contextmenu|preventDefault={() => expanded = !expanded}>
-        <div class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
+        <div class="name">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
         <ExpandArrow bind:expanded/>
     </div>
     {#if expanded}

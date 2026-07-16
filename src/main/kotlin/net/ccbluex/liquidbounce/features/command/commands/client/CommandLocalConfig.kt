@@ -81,7 +81,7 @@ object CommandLocalConfig : Command.Factory {
 
     private fun hoverText(file: File, settingName: String) =
         textOf(
-            "Click to load ".asPlainText(ChatFormatting.GRAY),
+            "点击加载 ".asPlainText(ChatFormatting.GRAY),
             settingName.asPlainText(Style.EMPTY + ChatFormatting.AQUA + ChatFormatting.BOLD),
             PlainText.NEW_LINE,
             AsyncLoadingText(

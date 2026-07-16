@@ -77,7 +77,7 @@ object CommandClientConfigSubcommand {
                 ConfigSystem.backup(fileName, configs)
                 fileName
             }.onFailure { exception ->
-                chat(markAsError(command.result("failedToBackup", exception.message ?: "Unknown error")))
+                chat(markAsError(command.result("failedToBackup", exception.message ?: "未知错误")))
             }.onSuccess { fileName ->
                 chat(regular(command.result("backedUp", variable(fileName))))
                 chat(regular(command.result("restoreHelp", variable(".client config restore $fileName"))))
@@ -105,7 +105,7 @@ object CommandClientConfigSubcommand {
 
                     ConfigSystem.restore(fileName)
                 }.onFailure { exception ->
-                    chat(markAsError(command.result("failedToRestore", exception.message ?: "Unknown error")))
+                    chat(markAsError(command.result("failedToRestore", exception.message ?: "未知错误")))
                 }.onSuccess {
                     chat(regular(command.result("restored", variable(fileName))))
                 }
@@ -146,7 +146,7 @@ object CommandClientConfigSubcommand {
                 }.onSuccess {
                     chat(regular(command.result("reset")))
                 }.onFailure { exception ->
-                    chat(markAsError(command.result("failedToReset", exception.message ?: "Unknown error")))
+                    chat(markAsError(command.result("failedToReset", exception.message ?: "未知错误")))
                 }
             }
         }

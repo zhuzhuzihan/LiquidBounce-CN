@@ -26,7 +26,7 @@ object MurderMysteryClassicMode : UuidBasedMurderMysteryMode("Classic") {
 
     override fun handleHasSword(entity: AbstractClientPlayer) {
         if (murdererPlayers.add(entity.gameProfile.id)) {
-            chat("It's " + entity.gameProfile.name)
+            chat("杀手是 " + entity.gameProfile.name)
 
             ModuleMurderMystery.playHurt = true
         }

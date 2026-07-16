@@ -7,7 +7,7 @@
 <div class="removable-item">
     <slot/>
 
-    <button class="button-remove" title="Remove" on:click={() => dispatch("remove")}>
+    <button class="button-remove" title="删除" on:click={() => dispatch("remove")}>
         <img src="img/clickgui/icon-cross.svg" alt="remove">
     </button>
 </div>

@@ -150,7 +150,7 @@ object AStarMode : TpAuraMode("AStar"), AStarPathBuilder {
             packet.hasPos = true
         } else if (packet is ClientboundPlayerPositionPacket) {
             val change = packet.change.position
-            chat(markAsError("Server setback detected - teleport failed at ${change.x} ${change.y} ${change.z}!"))
+            chat(markAsError("检测到服务器拉回，传送在 ${change.x} ${change.y} ${change.z} 处失败！"))
             stuckChronometer.reset()
             pathCache = null
             desyncPlayerPosition = null

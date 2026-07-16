@@ -66,7 +66,7 @@ object CommandDebug : Command.Factory {
 
     override fun createCommand() = CommandBuilder.begin("debug")
         .suspendHandler {
-            chat("§7Collecting debug information...")
+            chat("§7正在收集调试信息...")
 
             val buffer = okio.Buffer()
 
@@ -82,7 +82,7 @@ object CommandDebug : Command.Factory {
             buffer.clear()
 
             chat(
-                "Debug information has been uploaded to: ".asPlainText(ChatFormatting.GREEN),
+                "调试信息已上传至：".asPlainText(ChatFormatting.GREEN),
                 paste.asPlainText(Style.EMPTY + ChatFormatting.YELLOW + ClickEvent.OpenUrl(URI(paste))),
             )
         }

@@ -11,7 +11,7 @@
     import {quintOut} from "svelte/easing";
     import {description as descriptionStore, highlightModuleName} from "./clickgui_store";
     import {setItem} from "../../integration/persistent_storage";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../theme/theme_config";
     import {scaleFactor} from "./clickgui_store";
 
     export let name: string;
@@ -71,7 +71,7 @@
 
         let moduleDescription = description;
         if (aliases.length > 0) {
-            moduleDescription += ` (aka ${aliases.map(name => $spaceSeperatedNames ? convertToSpacedString(name) : name).join(", ")})`;
+            moduleDescription += `（别名：${aliases.map(name => formatName(name, $spaceSeperatedNames)).join("、")}）`;
         }
 
         // If element is less than 300px from the right, display description on the left
@@ -121,12 +121,12 @@
             class:enabled
             class:highlight={name === $highlightModuleName}
     >
-        {$spaceSeperatedNames ? convertToSpacedString(name) : name}
+        {formatName(name, $spaceSeperatedNames)}
 
         {#if hasSettings}
             <button
                     class="expand-arrow"
-                    aria-label="Expand settings"
+                    aria-label="展开设置"
                     aria-expanded={expanded}
                     on:click={toggleExpanded}
             >

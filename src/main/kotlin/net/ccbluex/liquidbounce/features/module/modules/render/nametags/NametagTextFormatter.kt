@@ -50,9 +50,9 @@ internal object NametagTextFormatter : ValueGroup("Text") {
 
     private val BOT_STYLE = Style.EMPTY.applyFormats(ChatFormatting.RED, ChatFormatting.BOLD)
 
-    private val BABY_TEXT = "Baby ".asPlainText()
+    private val BABY_TEXT = "幼年 ".asPlainText()
 
-    private val BOT_TEXT = "Bot".asPlainText(BOT_STYLE)
+    private val BOT_TEXT = "机器人".asPlainText(BOT_STYLE)
 
     private val leftBracket = "[".asPlainText(ChatFormatting.GRAY)
     private val rightBracket = "]".asPlainText(ChatFormatting.GRAY)

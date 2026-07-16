@@ -67,12 +67,12 @@ object AccountManager : Config("Accounts"), EventListener {
 
     fun loginAccount(id: Int) {
         if (!loggingIn.compareAndSet(false, true)) {
-            EventManager.callEvent(AccountManagerLoginResultEvent(error = "Logging in already started!"))
+            EventManager.callEvent(AccountManagerLoginResultEvent(error = "登录流程已开始！"))
             return
         }
 
         val account = accounts.getOrNull(id) ?: run {
-            EventManager.callEvent(AccountManagerLoginResultEvent(error = "Account not found!"))
+            EventManager.callEvent(AccountManagerLoginResultEvent(error = "找不到账号！"))
             return
         }
         loginDirectAccount(account)
@@ -110,7 +110,7 @@ object AccountManager : Config("Accounts"), EventListener {
         EventManager.callEvent(AccountManagerLoginResultEvent(username = account.profile?.username))
     } catch (e: Exception) {
         logger.error("Failed to login into account", e)
-        EventManager.callEvent(AccountManagerLoginResultEvent(error = e.message ?: "Unknown error"))
+        EventManager.callEvent(AccountManagerLoginResultEvent(error = e.message ?: "未知错误"))
     }
 
     /**
@@ -118,18 +118,18 @@ object AccountManager : Config("Accounts"), EventListener {
      */
     fun newCrackedAccount(username: String, online: Boolean = false) {
         if (username.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is empty!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名不能为空！"))
             return
         }
 
         if (username.length > 16) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is too long!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名过长！"))
             return
         }
 
         // Check if account already exists
         if (accounts.any { it.profile?.username.equals(username, true) }) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Account already exists!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "账号已存在！"))
             return
         }
 
@@ -144,12 +144,12 @@ object AccountManager : Config("Accounts"), EventListener {
 
     fun loginCrackedAccount(username: String, online: Boolean = false) {
         if (username.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is empty!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名不能为空！"))
             return
         }
 
         if (username.length > 16) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is too long!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名过长！"))
             return
         }
 
@@ -191,7 +191,7 @@ object AccountManager : Config("Accounts"), EventListener {
                 val profile = account.profile
                 if (profile == null) {
                     logger.error("Failed to get profile")
-                    EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+                    EventManager.callEvent(AccountManagerAdditionResultEvent(error = "无法获取玩家档案"))
                     return@newMicrosoftAccount
                 }
 
@@ -206,7 +206,7 @@ object AccountManager : Config("Accounts"), EventListener {
         }.onFailure {
             logger.error("Failed to create new account", it)
 
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "Unknown error"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "未知错误"))
             this.activeUrl = null
         }
     }
@@ -271,7 +271,7 @@ object AccountManager : Config("Accounts"), EventListener {
             val profile = this.profile
 
             if (profile == null) {
-                EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+                EventManager.callEvent(AccountManagerAdditionResultEvent(error = "无法获取玩家档案"))
                 return@runCatching
             }
 
@@ -282,7 +282,7 @@ object AccountManager : Config("Accounts"), EventListener {
         ConfigSystem.store(this@AccountManager)
     }.onFailure {
         logger.error("Failed to login into altening account (for add-process)", it)
-        EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "Unknown error"))
+        EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "未知错误"))
     }
 
     fun generateAlteningAccount(apiToken: String) = runCatching {
@@ -299,12 +299,12 @@ object AccountManager : Config("Accounts"), EventListener {
         account
     }.onFailure {
         logger.error("Failed to generate altening account", it)
-        EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "Unknown error"))
+        EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "未知错误"))
     }.onSuccess {
         val profile = it.profile
 
         if (profile == null) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "无法获取玩家档案"))
             return@onSuccess
         }
 
@@ -360,7 +360,7 @@ object AccountManager : Config("Accounts"), EventListener {
 
     fun newSessionAccount(token: String) {
         if (token.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Token is empty!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "令牌不能为空！"))
             return
         }
 
@@ -374,20 +374,20 @@ object AccountManager : Config("Accounts"), EventListener {
                 }
             }
         } catch (exception: Exception) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = exception.message ?: "Unknown error"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = exception.message ?: "未知错误"))
             return
         }
 
         val profile = account.profile
 
         if (profile == null) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "无法获取玩家档案"))
             return
         }
 
         // Check if an account already exists
         if (accounts.any { it.profile?.username.equals(profile.username, true) }) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Account already exists!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "账号已存在！"))
             return
         }
 

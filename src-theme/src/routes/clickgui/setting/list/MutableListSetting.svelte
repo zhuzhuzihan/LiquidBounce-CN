@@ -1,6 +1,6 @@
 <script lang="ts">
     import type {ListSetting, ModuleSetting} from "../../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../../theme/theme_config";
+    import {formatName, spaceSeperatedNames} from "../../../../theme/theme_config";
     import {createEventDispatcher} from "svelte";
     import SettingButton from "../common/SettingButton.svelte";
     import RemovableItem from "../common/RemovableItem.svelte";
@@ -29,8 +29,8 @@
 </script>
 
 <div class="setting">
-    <div class="name">{$spaceSeperatedNames ? convertToSpacedString(cSetting.name) : cSetting.name}</div>
-    <SettingButton value="Add value" on:click={addValueIndex} />
+    <div class="name">{formatName(cSetting.name, $spaceSeperatedNames)}</div>
+    <SettingButton value="添加值" on:click={addValueIndex} />
     {#if cSetting.value.length > 0}
         <div class="inputs">
             {#each cSetting.value as _, index}

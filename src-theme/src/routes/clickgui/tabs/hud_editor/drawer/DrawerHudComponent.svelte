@@ -17,7 +17,7 @@
         disabled={!component.canAdd}
         onclick={() => onselect(component)}
 >
-    <span class="name">{$spaceSeperatedNames ? convertToSpacedString(component.name) : component.name}</span>
+    <span class="name">{convertToSpacedString(component.name)}</span>
     <span class="description">{component.description}</span>
 </button>
 

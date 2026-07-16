@@ -62,23 +62,23 @@ object ModuleNotifier : ClientModule("Notifier", ModuleCategories.MISC) {
     }
 
     private val joinMessages by boolean("JoinMessages", true)
-    private val joinMessageFormat by text("JoinMessageFormat", "%s joined")
+    private val joinMessageFormat by text("JoinMessageFormat", "%s 加入了游戏")
 
     private val leaveMessages by boolean("LeaveMessages", true)
-    private val leaveMessageFormat by text("LeaveMessageFormat", "%s left")
+    private val leaveMessageFormat by text("LeaveMessageFormat", "%s 离开了游戏")
 
     private val gameModeMessages by boolean("GameModeMessages", false)
-    private val gameModeMessageFormat by text("GameModeMessageFormat", "%s changed their game mode to %s")
+    private val gameModeMessageFormat by text("GameModeMessageFormat", "%s 的游戏模式已更改为 %s")
 
     private val itemConsumptionMessages by boolean("ItemConsumptionMessages", true)
-    private val itemConsumptionMessageFormat by text("ItemConsumptionMessageFormat", $$"%1$s used %2$s")
+    private val itemConsumptionMessageFormat by text("ItemConsumptionMessageFormat", $$"%1$s 使用了 %2$s")
 
     private val heldItemMessages by boolean("HeldItemMessages", false)
-    private val heldItemMessageFormat by text("HeldItemMessageFormat", $$"%1$s holds %2$s x%3$s in %4$s")
+    private val heldItemMessageFormat by text("HeldItemMessageFormat", $$"%1$s 的%4$s物品为 %2$s x%3$s")
     private val heldItems by items("HeldItems", itemSortedSetOf(Items.END_CRYSTAL, Items.ENCHANTED_GOLDEN_APPLE))
 
     private val totemPopMessages by boolean("TotemPopMessages", true)
-    private val totemPopMessageFormat by text("TotemPopMessageFormat", $$"%1$s popped a totem %2$s times")
+    private val totemPopMessageFormat by text("TotemPopMessageFormat", $$"%1$s 已触发不死图腾 %2$s 次")
 
     private val useNotification by boolean("UseNotification", false)
 
@@ -315,7 +315,7 @@ object ModuleNotifier : ClientModule("Notifier", ModuleCategories.MISC) {
                 player.gameProfile.name,
                 itemStack.hoverName.string,
                 itemStack.count,
-                hand
+                if (hand == InteractionHand.MAIN_HAND) "主手" else "副手"
             )
         )
     }

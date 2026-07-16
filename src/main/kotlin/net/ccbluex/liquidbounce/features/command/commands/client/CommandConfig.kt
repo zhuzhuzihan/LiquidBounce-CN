@@ -82,7 +82,7 @@ object CommandConfig : Command.Factory {
 
     private fun hoverText(settingName: String) =
         textOf(
-            "Click to load ".asPlainText(ChatFormatting.GRAY),
+            "点击加载 ".asPlainText(ChatFormatting.GRAY),
             settingName.asPlainText(Style.EMPTY + ChatFormatting.AQUA + ChatFormatting.BOLD),
             PlainText.NEW_LINE,
             AsyncLoadingText(
@@ -105,9 +105,9 @@ object CommandConfig : Command.Factory {
         .begin("reload")
         .suspendHandler {
             if (AutoConfig.reloadConfigs()) {
-                chat(regular("Reloaded ${configs?.size} settings info from API"))
+                chat(regular("已从 API 重新加载 ${configs?.size} 项配置信息"))
             } else {
-                chat(markAsError("Failed to load settings list from API"))
+                chat(markAsError("无法从 API 加载配置文件列表"))
             }
         }.build()
 
@@ -118,7 +118,7 @@ object CommandConfig : Command.Factory {
                 chat(regular(command.result("loading")))
                 val widthOfSpace = mc.font.width(" ")
                 val configs = configs ?: run {
-                    chat(markAsError("Failed to load settings list from API"))
+                    chat(markAsError("无法从 API 加载配置文件列表"))
                     return@handler
                 }
                 val width = configs.maxOf { mc.font.width(it.settingId) }
@@ -151,12 +151,12 @@ object CommandConfig : Command.Factory {
                                 it.statusType.formatting +
                                 HoverEvent.ShowText(it.statusDateFormatted.asPlainText())
                         ),
-                        regular(" | ${it.serverAddress ?: "Global"}"),
+                        regular(" | ${it.serverAddress ?: "全局"}"),
                         metadata = MessageMetadata(prefix = false)
                     )
                 }
             }.onFailure {
-                chat(markAsError("Failed to load settings list from API"))
+                chat(markAsError("无法从 API 加载配置文件列表"))
             }
         }
         .build()
