@@ -214,6 +214,7 @@ const EXACT_TRANSLATIONS: Record<string, string> = {
     smoothcamera: "平滑镜头",
     sneak: "自动潜行",
     spammer: "自动刷屏",
+    spearkill: "长矛击杀",
     speed: "加速",
     spider: "爬墙",
     sprint: "自动疾跑",
