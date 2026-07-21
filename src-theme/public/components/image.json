@@ -1,6 +1,6 @@
 {
   "name": "Image",
-  "description": "Displays a custom image from a URL or local file.",
+  "description": "显示来自 URL 或本地文件的自定义图像。",
   "enabled": false,
   "singleton": false,
   "alignment": {
