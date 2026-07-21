@@ -1399,6 +1399,7 @@ const EXACT_TRANSLATIONS: Record<string, string> = {
     reachablecheck: "可达性检查",
     registercommand: "注册命令",
     registerregex: "注册提示正则",
+    repeatpasswordonregister: "注册时重复输入密码",
     replacement: "自身名称替换",
     requiresstandon: "要求脚下有可站立方块",
     resetflags: "自动重置违规计数",
