@@ -59,6 +59,9 @@ class Command(
     override val debugDisplayName: Component
         get() = "命令 $name".asPlainText(Style.EMPTY + ChatFormatting.GOLD + ChatFormatting.UNDERLINE)
 
+    override val debugOwnerId: String
+        get() = "Command$name"
+
     val translationBaseKey: String
         get() = "liquidbounce.command.${getParentKeys(this, name)}"
 

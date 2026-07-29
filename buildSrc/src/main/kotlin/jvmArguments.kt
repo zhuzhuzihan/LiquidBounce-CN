@@ -17,18 +17,26 @@
  * along with LiquidBounce. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package net.ccbluex.liquidbounce.utils.kotlin
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.tasks.Classpath
+import org.gradle.process.CommandLineArgumentProvider
+import java.io.File
 
-import net.ccbluex.liquidbounce.utils.math.high32
-import net.ccbluex.liquidbounce.utils.math.longFrom32
-import net.ccbluex.liquidbounce.utils.math.low32
+abstract class FabricSystemLibrariesArgumentProvider : CommandLineArgumentProvider {
 
-@JvmInline
-value class IntIntValuePair private constructor(private val bits: Long) {
-    constructor(left: Int, right: Int): this(longFrom32(left, right))
-    inline val left get() = component1()
-    inline val right get() = component2()
+    @get:Classpath
+    abstract val runtimeClasspath: ConfigurableFileCollection
 
-    operator fun component1(): Int = bits.high32()
-    operator fun component2(): Int = bits.low32()
+    override fun asArguments(): Iterable<String> = listOf(
+        "-Dfabric.systemLibraries=${fabricSystemLibraries(runtimeClasspath.files)}",
+    )
 }
+
+private fun fabricSystemLibraries(
+    files: Iterable<File>,
+    pathSeparator: String = File.pathSeparator,
+): String = files.asSequence()
+    .filter { it.name.startsWith("kotlin-") }
+    .map(File::getAbsolutePath)
+    .sorted()
+    .joinToString(pathSeparator)

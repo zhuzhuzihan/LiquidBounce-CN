@@ -9,15 +9,13 @@
     let renderedItems: NamedItem[] = items;
 
     $: {
-        let filteredItems = items;
-        if (searchQuery) {
-            const normalizedQuery = searchQuery.toLowerCase().replaceAll(" ", "");
-            filteredItems = filteredItems.filter(item =>
-                item.name.toLowerCase().replaceAll(" ", "").includes(normalizedQuery)
-                || localizeName(item.name, false).toLowerCase().includes(normalizedQuery)
-            );
-        }
-        renderedItems = filteredItems;
+        const queryParts = searchQuery.toLowerCase().match(/\S+/g) ?? [];
+
+        renderedItems = items.filter(item => {
+            const names = [item.name, localizeName(item.name, false)]
+                .map(name => name.toLowerCase().replaceAll(" ", ""));
+            return queryParts.every(part => names.some(name => name.includes(part)));
+        });
     }
 </script>
 
