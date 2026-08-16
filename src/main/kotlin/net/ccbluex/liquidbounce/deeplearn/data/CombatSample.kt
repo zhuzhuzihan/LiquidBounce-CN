@@ -135,6 +135,5 @@ data class CombatSample(
         }
 
         fun parse(vararg files: File): List<CombatSample> = files.flatMap(::parse)
-
     }
 }
