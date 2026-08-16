@@ -17,24 +17,36 @@
  * along with LiquidBounce. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package net.ccbluex.liquidbounce.injection.mixins.minecraft.render.fog;
+package net.ccbluex.liquidbounce.injection.mixins.minecraft.render.fog.environment;
 
 import net.ccbluex.liquidbounce.features.module.modules.render.DoRender;
 import net.ccbluex.liquidbounce.features.module.modules.render.ModuleAntiBlind;
-import net.minecraft.client.renderer.fog.environment.BlindnessFogEnvironment;
-import net.minecraft.core.Holder;
-import net.minecraft.world.effect.MobEffect;
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.fog.FogData;
+import net.minecraft.client.renderer.fog.environment.LavaFogEnvironment;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(BlindnessFogEnvironment.class)
-public abstract class MixinBlindnessFogEnvironment {
-    @Inject(method = "getMobEffect()Lnet/minecraft/core/Holder;", at = @At("HEAD"), cancellable = true)
-    public void hookGetStatusEffect(CallbackInfoReturnable<Holder<MobEffect>> cir) {
-        if (!ModuleAntiBlind.canRender(DoRender.BLINDING)) {
-            cir.setReturnValue(null);
+/**
+ * Removes the fog when the camera is inside lava.
+ *
+ * @see LavaFogEnvironment#setupFog
+ */
+@Mixin(LavaFogEnvironment.class)
+public abstract class MixinLavaFogEnvironment {
+
+    @Inject(method = "setupFog", at = @At("RETURN"))
+    private void disableLavaFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, CallbackInfo ci) {
+        if (!ModuleAntiBlind.canRender(DoRender.LIQUIDS_FOG)) {
+            fog.environmentalStart = Float.MAX_VALUE;
+            fog.environmentalEnd = Float.MAX_VALUE;
+            fog.skyEnd = Float.MAX_VALUE;
+            fog.cloudEnd = Float.MAX_VALUE;
         }
     }
+
 }
